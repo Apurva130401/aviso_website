@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SyncFlo Aviso | AI Ad Campaign Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        background: '#030303',
+                        surface: '#0A0A0A',
+                        surfaceHover: '#121212',
+                        border: '#1F1F1F',
+                        borderLight: '#2A2A2A',
+                        textPrimary: '#FFFFFF',
+                        textSecondary: '#888888',
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { 
+            font-family: '"Plus Jakarta Sans"', sans-serif;
+            background-color: #030303;
+            color: #FFFFFF;
+        }
+
+        /* Subtle grid background */
+        .bg-grid {
+            background-size: 40px 40px;
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+            mask-image: linear-gradient(to bottom, transparent, black, transparent);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 5%, black 40%, transparent 95%);
+        }
+
+        /* Elegant text gradients */
+        .text-glow {
+            background: linear-gradient(to right, #ffffff, #a1a1aa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-primary {
+            background: linear-gradient(135deg, #c084fc 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glass and borders */
+        .glass {
+            background: rgba(10, 10, 10, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .card-glow {
+            position: relative;
+        }
+        
+        .card-glow::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            border-radius: inherit;
+            padding: 1px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.02));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-purple-500/30 selection:text-white relative overflow-x-hidden">
+
+    <!-- Background Effects -->
+    <div class="fixed inset-0 bg-grid z-0 pointer-events-none"></div>
+    <div class="fixed top-[-20%] left-[-10%] w-[50%] h-[50%] bg-purple-600/10 blur-[120px] rounded-full z-0 pointer-events-none"></div>
+    <div class="fixed bottom-[-20%] right-[-10%] w-[50%] h-[50%] bg-blue-600/10 blur-[120px] rounded-full z-0 pointer-events-none"></div>
+
+    <!-- Floating Navbar -->
+    <nav class="fixed w-full z-50 top-6 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-5xl mx-auto glass rounded-full px-6 py-3 flex justify-between items-center shadow-2xl shadow-black/50">
+            <div class="flex items-center gap-2 cursor-pointer">
+                <i class="ph-fill ph-intersect text-xl text-white"></i>
+                <span class="font-semibold text-sm tracking-tight text-white">SyncFlo <span class="text-textSecondary font-normal">Aviso</span></span>
+            </div>
+            
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#product" class="text-xs font-medium text-textSecondary hover:text-white transition-colors">Product</a>
+                <a href="#features" class="text-xs font-medium text-textSecondary hover:text-white transition-colors">Features</a>
+                <a href="#pricing" class="text-xs font-medium text-textSecondary hover:text-white transition-colors">Pricing</a>
+            </div>
+            
+            <div class="flex items-center gap-4">
+                <a href="https://aviso.syncflo.xyz" class="text-xs font-medium text-textSecondary hover:text-white transition-colors hidden sm:block">Sign In</a>
+                <a href="https://aviso.syncflo.xyz" class="bg-white text-black hover:bg-zinc-200 px-5 py-2 rounded-full font-semibold text-xs transition-colors">
+                    Start Generating
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Refined Hero Section -->
+    <section class="relative pt-48 pb-20 lg:pt-56 lg:pb-32 z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            
+            <!-- Shiny Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8 hover:bg-white/10 transition-colors cursor-pointer">
+                <i class="ph-fill ph-sparkle text-purple-400 text-sm"></i>
+                <span class="text-xs font-medium text-zinc-300">Introducing Aviso 1.0</span>
+                <i class="ph-bold ph-arrow-right text-zinc-500 text-xs ml-1"></i>
+            </div>
+            
+            <h1 class="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] mb-6 text-glow">
+                Turn any website link into<br class="hidden md:block"/> a <span class="text-gradient-primary">launch-ready</span> campaign.
+            </h1>
+            
+            <p class="mt-4 max-w-2xl mx-auto text-lg text-textSecondary mb-12 leading-relaxed">
+                Paste your URL. Aviso's AI extracts your core message and generates platform-specific ad copy and stunning visuals in seconds.
+            </p>
+            
+            <!-- Sleek Input Field -->
+            <div class="max-w-2xl mx-auto relative group">
+                <!-- Glowing background effect -->
+                <div class="absolute -inset-0.5 bg-gradient-to-r from-purple-600 to-blue-600 rounded-full blur opacity-20 group-hover:opacity-40 transition duration-500"></div>
+                
+                <div class="relative bg-[#0A0A0A] border border-white/10 p-1.5 rounded-full flex flex-col sm:flex-row items-center gap-2 shadow-2xl">
+                    <div class="pl-4 hidden sm:flex text-zinc-500">
+                        <i class="ph-light ph-link text-xl"></i>
+                    </div>
+                    <input type="text" placeholder="https://yourbrand.com/product" class="w-full bg-transparent border-none py-3 px-4 sm:px-2 text-white placeholder-zinc-500 outline-none font-mono text-sm">
+                    <a href="https://aviso.syncflo.xyz" class="w-full sm:w-auto bg-white text-black hover:bg-zinc-200 px-8 py-3 rounded-full font-semibold text-sm transition-colors whitespace-nowrap text-center shadow-[0_0_20px_rgba(255,255,255,0.1)]">
+                        Generate Ads
+                    </a>
+                </div>
+                <p class="text-xs text-zinc-600 mt-4 font-mono">Press Enter ↵ to analyze URL</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- App UI Showcase (Pristine Bento Box) -->
+    <section id="product" class="py-12 relative z-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="card-glow bg-surface rounded-3xl overflow-hidden flex flex-col md:flex-row shadow-2xl shadow-black">
+                
+                <!-- Sidebar -->
+                <div class="w-full md:w-64 border-r border-borderLight p-5 hidden md:flex flex-col bg-surfaceHover/30">
+                    <div class="flex items-center gap-2 mb-8">
+                        <div class="w-2.5 h-2.5 rounded-full bg-zinc-700"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-zinc-700"></div>
+                        <div class="w-2.5 h-2.5 rounded-full bg-zinc-700"></div>
+                    </div>
+                    <div class="text-xs font-semibold text-zinc-500 uppercase tracking-widest mb-4">Projects</div>
+                    <div class="space-y-1">
+                        <div class="bg-white/5 text-white px-3 py-2 rounded-lg text-sm font-medium flex items-center gap-3 border border-white/5">
+                            <i class="ph-fill ph-folder-open text-purple-400"></i> Fall Collection
+                        </div>
+                        <div class="text-zinc-500 px-3 py-2 rounded-lg hover:bg-white/5 hover:text-zinc-300 text-sm font-medium flex items-center gap-3 transition-colors cursor-pointer">
+                            <i class="ph-fill ph-folder text-zinc-600"></i> Landing Page Test
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Content Area -->
+                <div class="flex-1 p-6 md:p-10 bg-[#0A0A0A]">
+                    <div class="flex justify-between items-center mb-8 pb-6 border-b border-borderLight">
+                        <div>
+                            <h3 class="text-lg font-semibold text-white flex items-center gap-2">
+                                Fall Collection Assets <span class="px-2 py-0.5 rounded text-[10px] bg-green-500/10 text-green-400 border border-green-500/20 uppercase tracking-wider font-bold">Generated</span>
+                            </h3>
+                            <p class="text-sm text-textSecondary mt-1 font-mono text-xs">Source: syncflo.xyz/fall-promo</p>
+                        </div>
+                        <button class="px-4 py-2 bg-white/5 hover:bg-white/10 border border-white/10 rounded-full text-sm font-medium text-white transition-colors">
+                            Export Campaign
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Visual Ad Mock -->
+                        <div class="card-glow bg-surfaceHover rounded-2xl p-5 border border-borderLight hover:border-white/20 transition-colors group">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center gap-2 text-sm font-medium text-zinc-300">
+                                    <i class="ph-fill ph-instagram-logo text-pink-400 text-lg"></i> Instagram Creative
+                                </div>
+                                <i class="ph-light ph-download-simple text-zinc-500 hover:text-white cursor-pointer transition"></i>
+                            </div>
+                            <!-- Image Container -->
+                            <div class="w-full aspect-square bg-black rounded-xl border border-white/5 relative overflow-hidden mb-4">
+                                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" alt="Generated visual">
+                                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
+                                <div class="absolute bottom-4 left-4 right-4">
+                                    <p class="text-white font-semibold text-sm leading-tight">Elevate your workflow.</p>
+                                    <p class="text-zinc-400 text-xs mt-1">Try SyncFlo for free today.</p>
+                                </div>
+                            </div>
+                            <div class="bg-black/50 border border-white/5 rounded-lg p-3">
+                                <p class="text-xs text-zinc-400 leading-relaxed"><span class="text-white font-medium">Caption:</span> Stop drowning in manual tasks. SyncFlo automates your entire data pipeline in 5 minutes. No code required. Link in bio to start your 14-day free trial. 👇✨</p>
+                            </div>
+                        </div>
+
+                        <!-- Text Ad Mock -->
+                        <div class="card-glow bg-surfaceHover rounded-2xl p-5 border border-borderLight flex flex-col hover:border-white/20 transition-colors">
+                            <div class="flex items-center justify-between mb-6">
+                                <div class="flex items-center gap-2 text-sm font-medium text-zinc-300">
+                                    <i class="ph-fill ph-google-logo text-blue-400 text-lg"></i> Search Ad Copy
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-6 flex-1">
+                                <div>
+                                    <div class="flex items-center justify-between mb-2">
+                                        <p class="text-xs text-zinc-500 font-medium uppercase tracking-wider">Headlines</p>
+                                        <span class="text-xs font-mono text-zinc-600">3 Variations</span>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <div class="bg-black/40 text-blue-300 text-sm px-3 py-2.5 rounded-lg border border-white/5 font-medium flex justify-between group">
+                                            Automate Your Data Pipeline <i class="ph-bold ph-copy text-zinc-600 group-hover:text-blue-400 cursor-pointer"></i>
+                                        </div>
+                                        <div class="bg-black/40 text-blue-300 text-sm px-3 py-2.5 rounded-lg border border-white/5 font-medium flex justify-between group">
+                                            SyncFlo | Try Free For 14 Days <i class="ph-bold ph-copy text-zinc-600 group-hover:text-blue-400 cursor-pointer"></i>
+                                        </div>
+                                        <div class="bg-black/40 text-blue-300 text-sm px-3 py-2.5 rounded-lg border border-white/5 font-medium flex justify-between group">
+                                            The No-Code Workflow Solution <i class="ph-bold ph-copy text-zinc-600 group-hover:text-blue-400 cursor-pointer"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-zinc-500 mb-2 font-medium uppercase tracking-wider">Primary Text</p>
+                                    <div class="text-sm text-zinc-400 bg-black/40 px-4 py-3 rounded-lg border border-white/5 leading-relaxed">
+                                        Connect your favorite tools instantly without writing a single line of code. Join 10,000+ modern teams saving hours every week. Setup takes less than 5 minutes.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Elegant Features Section -->
+    <section id="features" class="py-32 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight text-glow">Built for speed and scale.</h2>
+                <p class="text-lg text-textSecondary max-w-2xl mx-auto">Aviso acts as your senior copywriter and lead designer, working in perfect synchronization the moment you drop a link.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Feature 1 -->
+                <div class="card-glow bg-surface rounded-3xl p-8 border border-borderLight hover:border-white/10 transition-colors group">
+                    <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 text-white group-hover:bg-white/10 group-hover:scale-110 transition-all">
+                        <i class="ph-light ph-scan text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Contextual Extraction</h3>
+                    <p class="text-zinc-500 text-sm leading-relaxed">
+                        Aviso doesn't just scrape text. It understands the underlying value proposition of your landing page and translates it into high-converting psychological hooks.
+                    </p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="card-glow bg-surface rounded-3xl p-8 border border-borderLight hover:border-white/10 transition-colors group">
+                    <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 text-white group-hover:bg-white/10 group-hover:scale-110 transition-all">
+                        <i class="ph-light ph-image-square text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">Generative Visuals</h3>
+                    <p class="text-zinc-500 text-sm leading-relaxed">
+                        Generate breathtaking, on-brand imagery that perfectly matches your copy. Output in perfect aspect ratios for Feeds, Stories, and Display Networks instantly.
+                    </p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="card-glow bg-surface rounded-3xl p-8 border border-borderLight hover:border-white/10 transition-colors group">
+                    <div class="w-12 h-12 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-6 text-white group-hover:bg-white/10 group-hover:scale-110 transition-all">
+                        <i class="ph-light ph-squares-four text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-3">A/B Testing Ready</h3>
+                    <p class="text-zinc-500 text-sm leading-relaxed">
+                        Never launch just one ad. Aviso automatically generates 3-5 variations of both copy and imagery so you can test, iterate, and find the winning combination faster.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-32 relative z-10 border-t border-borderLight bg-[#030303]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20">
+                <h2 class="text-3xl md:text-5xl font-bold text-white mb-6 tracking-tight text-glow">Simple, transparent pricing.</h2>
+                <p class="text-lg text-textSecondary max-w-2xl mx-auto">Start for free, upgrade when you're ready to scale your campaigns.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+                <!-- Free Tier -->
+                <div class="bg-surface rounded-3xl p-8 border border-borderLight hover:border-white/10 transition-colors flex flex-col">
+                    <h3 class="text-xl font-semibold text-white mb-2">Starter</h3>
+                    <p class="text-sm text-zinc-500 mb-6">Perfect for testing the waters.</p>
+                    <div class="mb-6 flex items-baseline gap-1">
+                        <span class="text-4xl font-bold text-white">$0</span>
+                        <span class="text-zinc-500">/mo</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-start gap-3 text-sm text-zinc-400"><i class="ph-fill ph-check-circle text-zinc-600 mt-0.5"></i> 5 URL generations / month</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-400"><i class="ph-fill ph-check-circle text-zinc-600 mt-0.5"></i> Text ad copy (FB, Google)</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-400"><i class="ph-fill ph-check-circle text-zinc-600 mt-0.5"></i> Standard resolution images</li>
+                    </ul>
+                    <a href="https://aviso.syncflo.xyz" class="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white py-3 rounded-full font-semibold text-sm transition-colors text-center">Get Started</a>
+                </div>
+
+                <!-- Pro Tier (Highlighted) -->
+                <div class="card-glow bg-surfaceHover rounded-3xl p-8 border border-purple-500/30 flex flex-col relative transform md:-translate-y-4 shadow-2xl shadow-purple-900/20">
+                    <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-purple-500 to-blue-500 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">Most Popular</div>
+                    <h3 class="text-xl font-semibold text-white mb-2">Pro Marketer</h3>
+                    <p class="text-sm text-purple-200/60 mb-6">Everything you need to scale.</p>
+                    <div class="mb-6 flex items-baseline gap-1">
+                        <span class="text-4xl font-bold text-white">$29</span>
+                        <span class="text-zinc-500">/mo</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-start gap-3 text-sm text-zinc-300"><i class="ph-fill ph-check-circle text-purple-400 mt-0.5"></i> 100 URL generations / month</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-300"><i class="ph-fill ph-check-circle text-purple-400 mt-0.5"></i> Multi-platform text & visual variations</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-300"><i class="ph-fill ph-check-circle text-purple-400 mt-0.5"></i> High-resolution 4K exports</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-300"><i class="ph-fill ph-check-circle text-purple-400 mt-0.5"></i> Brand tone matching</li>
+                    </ul>
+                    <a href="https://aviso.syncflo.xyz" class="w-full bg-white text-black hover:bg-zinc-200 py-3 rounded-full font-semibold text-sm transition-colors text-center shadow-[0_0_20px_rgba(255,255,255,0.2)]">Start 14-Day Free Trial</a>
+                </div>
+
+                <!-- Enterprise Tier -->
+                <div class="bg-surface rounded-3xl p-8 border border-borderLight hover:border-white/10 transition-colors flex flex-col">
+                    <h3 class="text-xl font-semibold text-white mb-2">Agency</h3>
+                    <p class="text-sm text-zinc-500 mb-6">For high-volume growth teams.</p>
+                    <div class="mb-6 flex items-baseline gap-1">
+                        <span class="text-4xl font-bold text-white">$99</span>
+                        <span class="text-zinc-500">/mo</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 flex-1">
+                        <li class="flex items-start gap-3 text-sm text-zinc-400"><i class="ph-fill ph-check-circle text-zinc-600 mt-0.5"></i> Unlimited URL generations</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-400"><i class="ph-fill ph-check-circle text-zinc-600 mt-0.5"></i> Custom AI models & team sharing</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-400"><i class="ph-fill ph-check-circle text-zinc-600 mt-0.5"></i> Direct ad network integration</li>
+                        <li class="flex items-start gap-3 text-sm text-zinc-400"><i class="ph-fill ph-check-circle text-zinc-600 mt-0.5"></i> Dedicated success manager</li>
+                    </ul>
+                    <a href="mailto:sales@syncflo.xyz" class="w-full bg-white/5 hover:bg-white/10 border border-white/10 text-white py-3 rounded-full font-semibold text-sm transition-colors text-center">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Refined Bottom CTA -->
+    <section class="py-32 relative z-10 overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent to-purple-900/10 pointer-events-none"></div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6">
+                Start automating your <br/>creative pipeline.
+            </h2>
+            <p class="text-lg text-zinc-400 mb-10 max-w-xl mx-auto">
+                Join the modern growth teams using Aviso to turn URLs into profitable ad campaigns in seconds.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="https://aviso.syncflo.xyz" class="bg-white text-black hover:bg-zinc-200 px-8 py-3.5 rounded-full font-semibold text-sm transition-colors shadow-[0_0_30px_rgba(255,255,255,0.2)]">
+                    Start Generating Free
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-borderLight bg-[#030303] py-12 relative z-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <i class="ph-fill ph-intersect text-lg text-white"></i>
+                <span class="font-semibold text-sm tracking-tight text-white">SyncFlo <span class="text-zinc-500 font-normal">Aviso</span></span>
+            </div>
+            
+            <div class="text-zinc-600 text-xs font-medium">
+                &copy; 2024 SyncFlo AI. All rights reserved.
+            </div>
+            
+            <div class="flex gap-6">
+                <a href="#" class="text-zinc-600 hover:text-white transition-colors"><i class="ph-fill ph-twitter-logo text-lg"></i></a>
+                <a href="#" class="text-zinc-600 hover:text-white transition-colors"><i class="ph-fill ph-github-logo text-lg"></i></a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
