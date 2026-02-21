@@ -13,16 +13,7 @@ export default function Hero() {
         <section className="relative pt-48 pb-20 lg:pt-56 lg:pb-32 z-10">
             <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
 
-                {/* Shiny Badge */}
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.5 }}
-                    className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md mb-8 hover:bg-white/10 transition-colors cursor-pointer group"
-                >
-                    <span className="text-xs font-medium text-zinc-300">Introducing Aviso 1.0</span>
-                    <ArrowRight className="w-3.5 h-3.5 text-zinc-500 group-hover:translate-x-1 transition-transform" />
-                </motion.div>
+
 
                 <motion.h1
                     initial={{ opacity: 0, y: 20 }}
@@ -30,7 +21,7 @@ export default function Hero() {
                     transition={{ delay: 0.2, duration: 0.6 }}
                     className="text-5xl md:text-7xl font-bold tracking-tight leading-[1.05] mb-6 text-glow"
                 >
-                    Turn any website link into<br className="hidden md:block" /> a <span className="text-gradient-primary">launch-ready</span> campaign.
+                    Let AI create UGC videos, static ads, and <span className="text-gradient-primary">launch-ready</span> campaigns.
                 </motion.h1>
 
                 <motion.p
@@ -39,7 +30,7 @@ export default function Hero() {
                     transition={{ delay: 0.3, duration: 0.6 }}
                     className="mt-4 max-w-2xl mx-auto text-lg text-text-secondary mb-12 leading-relaxed"
                 >
-                    Paste your URL. Aviso's AI extracts your core message and generates platform-specific ad copy and stunning visuals in seconds.
+                    Paste your URL. Aviso's AI extracts your core message and generates platform-specific UGC videos, static ads, and ad copy in seconds.
                 </motion.p>
 
                 {/* Sleek Input Field */}

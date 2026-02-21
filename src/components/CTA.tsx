@@ -13,9 +13,9 @@ export default function CTA() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.6 }}
-                    className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6"
+                    className="text-4xl md:text-6xl font-bold tracking-tight text-white mb-6 text-glow"
                 >
-                    Start automating your <br />creative pipeline.
+                    Supercharge your sales <br />with AI video ads.
                 </motion.h2>
                 <motion.p
                     initial={{ opacity: 0, y: 20 }}

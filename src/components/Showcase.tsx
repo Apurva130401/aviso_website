@@ -53,7 +53,7 @@ export default function Showcase() {
                             <div className="bg-surface-hover rounded-2xl p-5 border border-border-light hover:border-white/20 transition-colors group">
                                 <div className="flex items-center justify-between mb-4">
                                     <div className="flex items-center gap-2 text-sm font-medium text-zinc-300">
-                                        <Instagram className="w-4 h-4 text-accent" /> Instagram Creative
+                                        <Instagram className="w-4 h-4 text-accent" /> High-Converting Static Ad
                                     </div>
                                     <Download className="w-4 h-4 text-zinc-500 hover:text-white cursor-pointer transition" />
                                 </div>
@@ -62,12 +62,12 @@ export default function Showcase() {
                                     <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop" className="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" alt="Generated visual" />
                                     <div className="absolute inset-0 bg-linear-to-t from-black/80 via-transparent to-transparent"></div>
                                     <div className="absolute bottom-4 left-4 right-4">
-                                        <p className="text-white font-semibold text-sm leading-tight">Elevate your workflow.</p>
-                                        <p className="text-zinc-400 text-xs mt-1">Try SyncFlo for free today.</p>
+                                        <p className="text-white font-semibold text-sm leading-tight">Elevate your ad creative.</p>
+                                        <p className="text-zinc-400 text-xs mt-1">Try Aviso for free today.</p>
                                     </div>
                                 </div>
                                 <div className="bg-black/50 border border-white/5 rounded-lg p-3">
-                                    <p className="text-xs text-zinc-400 leading-relaxed"><span className="text-white font-medium">Caption:</span> Stop drowning in manual tasks. SyncFlo automates your entire data pipeline in 5 minutes. No code required. Link in bio to start your 14-day free trial. 👇✨</p>
+                                    <p className="text-xs text-zinc-400 leading-relaxed"><span className="text-white font-medium">Caption:</span> Stop drowning in manual ad creation. Aviso automates your entire creative pipeline in seconds. No designers required. Link in bio to start your free trial. 👇✨</p>
                                 </div>
                             </div>
 
@@ -75,21 +75,21 @@ export default function Showcase() {
                             <div className="bg-surface-hover rounded-2xl p-5 border border-border-light flex flex-col hover:border-white/20 transition-colors">
                                 <div className="flex items-center justify-between mb-6">
                                     <div className="flex items-center gap-2 text-sm font-medium text-zinc-300">
-                                        <Search className="w-4 h-4 text-primary" /> Search Ad Copy
+                                        <Search className="w-4 h-4 text-primary" /> UGC Video Script & Copy
                                     </div>
                                 </div>
 
                                 <div className="space-y-6 flex-1">
                                     <div>
                                         <div className="flex items-center justify-between mb-2">
-                                            <p className="text-xs text-zinc-500 font-medium uppercase tracking-wider">Headlines</p>
+                                            <p className="text-xs text-zinc-500 font-medium uppercase tracking-wider">Video Hooks</p>
                                             <span className="text-xs font-mono text-zinc-600">3 Variations</span>
                                         </div>
                                         <div className="space-y-2">
                                             {[
-                                                "Automate Your Data Pipeline",
-                                                "SyncFlo | Try Free For 14 Days",
-                                                "The No-Code Workflow Solution"
+                                                "Stop scrolling! You need to see this.",
+                                                "Here is my secret for going viral...",
+                                                "I tested the best AI ad generator..."
                                             ].map((text, i) => (
                                                 <div key={i} className="bg-black/40 text-primary/80 text-sm px-3 py-2.5 rounded-lg border border-white/5 font-medium flex justify-between items-center group">
                                                     {text} <Copy className="w-3.5 h-3.5 text-zinc-600 group-hover:text-primary cursor-pointer" />
@@ -100,7 +100,7 @@ export default function Showcase() {
                                     <div>
                                         <p className="text-xs text-zinc-500 mb-2 font-medium uppercase tracking-wider">Primary Text</p>
                                         <div className="text-sm text-zinc-400 bg-black/40 px-4 py-3 rounded-lg border border-white/5 leading-relaxed">
-                                            Connect your favorite tools instantly without writing a single line of code. Join 10,000+ modern teams saving hours every week. Setup takes less than 5 minutes.
+                                            Generate UGC videos and static ads instantly from any product URL. Join modern growth teams boosting ROAS without lifting a finger. Setup takes seconds.
                                         </div>
                                     </div>
                                 </div>
