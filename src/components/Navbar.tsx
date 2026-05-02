@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { LayoutGrid } from "lucide-react";
 
 export default function Navbar() {
     return (
@@ -14,9 +13,7 @@ export default function Navbar() {
                 className="max-w-5xl mx-auto glass rounded-full px-6 py-3 flex justify-between items-center shadow-2xl shadow-black/50"
             >
                 <Link href="/" className="flex items-center gap-2 cursor-pointer group">
-                    <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center border border-primary/30 group-hover:scale-110 transition-transform">
-                        <LayoutGrid className="w-5 h-5 text-primary" />
-                    </div>
+                    <img src="/Logo-Current.png" alt="Aviso Logo" className="h-8 w-auto group-hover:scale-110 transition-transform" />
                     <span className="font-semibold text-sm tracking-tight text-white">
                         SyncFlo <span className="text-text-secondary font-normal">Aviso</span>
                     </span>
